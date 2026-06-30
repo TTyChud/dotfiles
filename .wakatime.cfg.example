@@ -1,0 +1,5 @@
+[settings]
+api_url = https://hackatime.hackclub.com/api/hackatime/v1
+api_key = YOUR_API_KEY_HERE
+heartbeat_rate_limit_seconds = 30
+exclude_unknown_project = true

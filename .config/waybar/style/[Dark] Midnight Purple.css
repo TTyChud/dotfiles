@@ -1,0 +1,285 @@
+/* Wallust Dynamic - adapts to wallpaper colors */
+
+@import "./wallust/colors-waybar.css";
+
+@define-color surface @background-alt;
+@define-color surface-bright @primary;
+@define-color purple-deep @color4;
+@define-color purple @accent;
+@define-color magenta @color5;
+@define-color mauve @color13;
+@define-color lavender @color12;
+@define-color pink @color5;
+@define-color rosewater @color7;
+@define-color cyan @color6;
+@define-color teal @color10;
+@define-color green @success;
+@define-color yellow @warning;
+@define-color orange @color3;
+@define-color red @error;
+@define-color blue @color10;
+
+* {
+	font-family: "JetBrainsMono Nerd Font";
+	font-weight: bold;
+	min-height: 0;
+	font-size: 97%;
+	font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
+}
+
+window#waybar {
+  transition-property: background-color;
+  transition-duration: 0.5s;
+  background: transparent;
+  border-radius: 10px;
+}
+
+window#waybar.hidden {
+  opacity: 0.2;
+}
+
+#taskbar,
+#workspaces {
+  margin: 0px;
+  padding: 0px;
+  border-radius: 10px;
+  border: 0px;
+  font-weight: bold;
+  font-style: normal;
+  color: @foreground;
+  background: transparent;
+}
+
+#taskbar button,
+#workspaces button {
+  color: @text-dim;
+  box-shadow: none;
+  text-shadow: none;
+  padding: 0px 5px;
+  margin: 0px 2px;
+  border-radius: 10px;
+  border: 0px;
+  transition: all 0.3s ease-in-out;
+}
+
+#taskbar button:hover,
+#workspaces button:hover {
+  color: @mauve;
+  background: @surface;
+}
+
+#workspaces button.persistent {
+  color: @surface-bright;
+}
+
+#taskbar button.active,
+#workspaces button.active {
+  color: @foreground;
+  background: @accent;
+  border-radius: 10px;
+  min-width: 40px;
+  transition: all 0.3s ease-in-out;
+}
+
+#workspaces button.urgent {
+  color: @error;
+  border-radius: 0px;
+}
+
+.modules-left, .modules-center, .modules-right {
+  background: @background;
+  border: 0.5px solid @accent;
+  padding: 0px 4px;
+  border-radius: 10px;
+}
+
+.modules-left, .modules-right {
+  border: 1px solid @color4;
+}
+
+#backlight,
+#backlight-slider,
+#battery,
+#bluetooth,
+#clock,
+#cpu,
+#disk,
+#idle_inhibitor,
+#keyboard-state,
+#memory,
+#mode,
+#mpris,
+#network,
+#power-profiles-daemon,
+#pulseaudio,
+#pulseaudio-slider,
+#taskbar button,
+#taskbar,
+#temperature,
+#tray,
+#window,
+#wireplumber,
+#workspaces,
+#custom-backlight,
+#custom-browser,
+#custom-cava_mviz,
+#custom-cycle_wall,
+#custom-dot_update,
+#custom-file_manager,
+#custom-keybinds,
+#custom-keyboard,
+#custom-light_dark,
+#custom-lock,
+#custom-hint,
+#custom-hypridle,
+#custom-menu,
+#custom-playerctl,
+#custom-power_vertical,
+#custom-power,
+#custom-quit,
+#custom-reboot,
+#custom-settings,
+#custom-spotify,
+#custom-swaync,
+#custom-tty,
+#custom-updater,
+#custom-hyprpicker,
+#custom-weather,
+#custom-weather.clearNight,
+#custom-weather.cloudyFoggyDay,
+#custom-weather.cloudyFoggyNight,
+#custom-weather.default,
+#custom-weather.rainyDay,
+#custom-weather.rainyNight,
+#custom-weather.severe,
+#custom-weather.showyIcyDay,
+#custom-weather.snowyIcyNight,
+#custom-weather.sunnyDay {
+  padding: 0px 6px;
+}
+
+#custom-hypridle.notactive,
+#idle_inhibitor.activated {
+  color: @success;
+}
+
+#bluetooth,
+#backlight {
+  color: @blue;
+}
+
+#battery {
+  color: @success;
+}
+
+@keyframes blink {
+  to {
+    color: @background;
+  }
+}
+
+#battery.critical:not(.charging) {
+  background-color: @error;
+  color: @foreground;
+  animation-name: blink;
+  animation-duration: 3.0s;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  box-shadow: inset 0 -3px transparent;
+}
+
+#clock {
+  color: @mauve;
+}
+
+#cpu {
+  color: @magenta;
+}
+
+#custom-keyboard,
+#memory {
+  color: @lavender;
+}
+
+#disk {
+  color: @teal;
+}
+
+#temperature {
+  color: @cyan;
+}
+
+#temperature.critical {
+  background-color: @error;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+#keyboard-state {
+  color: @pink;
+}
+
+#custom-cava_mviz {
+  color: @pink;
+}
+
+#custom-menu {
+  color: @rosewater;
+}
+
+#custom-power {
+  color: @error;
+}
+
+window#waybar.empty {
+  opacity: 0.9;
+}
+
+window#waybar.empty #window {
+  background-color: transparent;
+  border: none;
+  padding: 0px;
+  margin: 0px;
+}
+
+#mpris {
+  color: @lavender;
+}
+
+#network {
+  color: @teal;
+}
+#network.disconnected,
+#network.disabled {
+  background-color: @surface;
+  color: @foreground;
+}
+
+#backlight-slider slider,
+#pulseaudio-slider slider {
+  min-width: 0px;
+  min-height: 0px;
+  opacity: 0;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+#backlight-slider trough,
+#pulseaudio-slider trough {
+  min-width: 80px;
+  min-height: 5px;
+  border-radius: 5px;
+}
+
+#backlight-slider highlight,
+#pulseaudio-slider highlight {
+  min-height: 10px;
+  border-radius: 5px;
+}
