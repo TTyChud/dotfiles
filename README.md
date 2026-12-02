@@ -2,6 +2,14 @@
 
 My Arch + [niri](https://github.com/YaLTeR/niri) setup: a pixel-art look themed from a single accent colour.
 
+![desktop: bar, clock, weather, cpu/memory/network graphs, music widget](screenshots/desktop.png)
+
+![kitty with fastfetch and btop](screenshots/terminals.png)
+
+![rofi launcher](screenshots/launcher.png)
+
+Accent shown: `sakura`.
+
 | part | program |
 | --- | --- |
 | compositor | niri (dithered open/close shaders) |
