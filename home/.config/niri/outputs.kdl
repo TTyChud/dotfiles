@@ -1,0 +1,9 @@
+// written by pixel-settings → screens
+// niri reloads this file by itself (it is included at the end of config.kdl)
+
+output "eDP-1" {
+    mode "1920x1080@60.000"
+    scale 1
+    transform "normal"
+    position x=0 y=0
+}

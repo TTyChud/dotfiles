@@ -1,0 +1,71 @@
+# Arch packages (official repos) for the pixel rice. install.sh installs these with pacman.
+
+# compositor + session
+niri
+xwayland-satellite
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+
+# bar, launcher, notifications, lock, idle, wallpaper
+waybar
+rofi
+swaync
+swaylock
+swayidle
+awww
+
+# terminal + shell
+kitty
+fish
+starship
+fzf
+fd
+fastfetch
+
+# clipboard + screenshots
+wl-clipboard
+cliphist
+grim
+slurp
+satty
+
+# audio, brightness, network, power (bar popups and keybinds)
+pipewire-pulse
+wireplumber
+libpulse
+playerctl
+brightnessctl
+networkmanager
+upower
+curl
+gawk
+libnotify
+
+# pixel-theme / pixel-settings (python + GTK4 layer-shell)
+python
+python-numpy
+python-pillow
+python-gobject
+python-cairo
+gobject-introspection-runtime
+glib2
+gtk4
+gtk4-layer-shell
+
+# fonts (the pixel fonts themselves ship in home/.local/share/fonts/pixel)
+fontconfig
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+
+# apps the config uses
+neovim
+btop
+kew
+dolphin
+firefox
+nwg-look
+xsettingsd
+
+# installer
+rsync

@@ -1,0 +1,8 @@
+#!/bin/sh
+# pixel-popup KIND: toggle a bar popup (sound, clock, system, network, battery, power).
+# Fast path: tell the resident pixel-settings over D-Bus (a few ms). If it is not running,
+# start it with --popup, which opens the popup and then stays resident for the next one.
+kind=${1:?usage: pixel-popup sound|clock|system|network|battery|power}
+gdbus call --session --dest io.pixel.settings --object-path /io/pixel/settings \
+    --method org.gtk.Actions.Activate popup "[<'$kind'>]" "{}" >/dev/null 2>&1 \
+    || exec pixel-settings --popup "$kind"

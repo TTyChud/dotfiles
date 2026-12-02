@@ -1,0 +1,19 @@
+{
+  "bg": "#0f0a0b",
+  "panel": "#191012",
+  "surface": "#26181b",
+  "surfaceHi": "#352227",
+  "border": "#532532",
+  "dim": "#6f3042",
+  "accent": "#d9577c",
+  "deep": "#88364e",
+  "glow": "#bd4c6c",
+  "bright": "#ff81a5",
+  "selection": "#7e3449",
+  "text": "#eadedf",
+  "textDim": "#957d81",
+  "textFaint": "#685256",
+  "onAccent": "#ffffff",
+  "ok": "#78c878",
+  "warn": "#ffaa28"
+}

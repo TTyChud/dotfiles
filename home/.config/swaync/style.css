@@ -1,0 +1,417 @@
+/* Pixel notifications: the same card language as the pixel-settings bar popups
+ * (~/.local/share/pixel-settings/pixel_settings/{ui,popup}.py).
+ * Generated: colors.css (palette), font.css (font, size). Not generated: this file.
+ * cssPriority "user" makes these rules beat swaync's built-in sheet regardless of specificity.
+ * Tiny5 has no bold face: never set font-weight, GTK would smear a synthetic one. */
+@import url("colors.css");
+@import url("font.css");
+
+* {
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  font-weight: normal;
+}
+
+notificationwindow,
+blankwindow,
+.blank-window,
+.floating-notifications {
+  background: transparent;
+}
+
+/* ── notification cards ── */
+.notification-row,
+.notification-row:focus,
+.notification-row:hover {
+  background: transparent;
+}
+.notification-row .notification-background {
+  padding: 0 0 4px 0;
+}
+/* popups sit like a bar popup: 4 px under the bar, 8 px from the screen edge */
+.floating-notifications .notification-row .notification-background {
+  padding: 4px 8px 0 8px;
+}
+
+.notification {
+  background: @panel;
+  border: 1px solid @border;
+  color: @text;
+  padding: 0;
+}
+.control-center .notification {
+  background: @surface;
+}
+.notification:hover,
+.control-center .notification:hover {
+  border-color: @dim;
+}
+.notification.critical,
+.notification.critical:hover {
+  border-color: @bright;
+}
+
+.notification-default-action,
+.notification-default-action:hover,
+.control-center .control-center-list .notification .notification-default-action:hover {
+  background: transparent;
+  border: none;
+  color: @text;
+  padding: 8px 10px;
+}
+.control-center .notification:hover .notification-default-action {
+  background: @surfaceHi;
+}
+.notification-content {
+  background: transparent;
+  padding: 0;
+}
+
+.notification-content .image {
+  -gtk-icon-size: 40px;
+  margin: 0 10px 0 0;
+}
+.notification-content .app-icon {
+  -gtk-icon-size: 14px;
+  margin: 0;
+}
+
+/* summary carries the section mark: ■ title (dim for low, bright for critical) */
+.notification-content .summary {
+  color: @text;
+  padding-left: 14px;
+  background-image: linear-gradient(@accent, @accent);
+  background-size: 6px 6px;
+  background-position: left center;
+  background-repeat: no-repeat;
+}
+.notification.low .notification-content .summary {
+  background-image: linear-gradient(@dim, @dim);
+}
+.notification.critical .notification-content .summary {
+  color: @bright;
+  background-image: linear-gradient(@bright, @bright);
+}
+.notification-content .time {
+  color: @textFaint;
+  margin-right: 26px;
+}
+.notification-content .body {
+  font-family: "Terminess Nerd Font Mono";
+  color: @textDim;
+  margin-top: 2px;
+}
+.notification-content .body-image {
+  background: transparent;
+  margin-top: 6px;
+}
+
+/* progress hint: the bar meter */
+.notification-content progressbar {
+  margin-top: 6px;
+}
+.notification-content progressbar trough {
+  min-height: 6px;
+  background: @bg;
+  border: 1px solid @border;
+}
+.notification-content progressbar progress {
+  min-height: 6px;
+  background: @accent;
+  border: none;
+}
+
+/* close: a small square button, accent on hover like the bar's power item */
+.close-button {
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  margin: 6px 6px 0 0;
+  background: @bg;
+  color: @textDim;
+  border: 1px solid @border;
+}
+.close-button:hover {
+  background: @accent;
+  color: @onAccent;
+  border-color: @accent;
+}
+
+/* actions: pixel-settings buttons (.btn) */
+.notification-alt-actions {
+  background: transparent;
+  padding: 0 10px 8px 10px;
+}
+.notification-action,
+.control-center .control-center-list .notification .notification-action:hover {
+  background: transparent;
+  margin: 0 4px 0 0;
+  padding: 0;
+}
+.notification-action:last-child {
+  margin-right: 0;
+}
+.notification-action > button,
+.notification-content .inline-reply .inline-reply-button {
+  background: @surface;
+  color: @text;
+  border: 1px solid @border;
+  padding: 3px 12px;
+  min-height: 20px;
+}
+.notification-action > button:hover,
+.notification-content .inline-reply .inline-reply-button:hover {
+  background: @surfaceHi;
+  border-color: @dim;
+}
+.notification-content .inline-reply .inline-reply-button:disabled {
+  background: @surface;
+  color: @textFaint;
+  border-color: @border;
+}
+.notification-content .inline-reply {
+  margin-top: 6px;
+}
+.notification-content .inline-reply .inline-reply-entry {
+  background: @bg;
+  color: @text;
+  border: 1px solid @border;
+  caret-color: @accent;
+  padding: 1px 8px;
+  min-height: 22px;
+}
+.notification-content .inline-reply .inline-reply-entry:focus-within {
+  border-color: @accent;
+}
+
+/* ── groups ── */
+.notification-group,
+.notification-group:focus {
+  background: transparent;
+}
+.notification-group .notification-group-headers,
+.notification-group .notification-group-buttons {
+  margin: 0 0 4px 0;
+  color: @textDim;
+}
+.notification-group .notification-group-headers .notification-group-icon {
+  -gtk-icon-size: 16px;
+  color: @accent;
+}
+.notification-group .notification-group-headers .notification-group-header {
+  color: @textDim;
+}
+.notification-group .notification-group-buttons button {
+  background: @surface;
+  color: @textDim;
+  border: 1px solid @border;
+  padding: 0 6px;
+  min-height: 18px;
+}
+.notification-group .notification-group-buttons button:hover {
+  background: @surfaceHi;
+  color: @text;
+  border-color: @dim;
+}
+.notification-group .notification-group-close-button .close-button {
+  margin: 6px 6px 0 0;
+}
+.notification-group.collapsed .notification-row .notification {
+  background: @surface;
+}
+.notification-group.collapsed:hover .notification-row:not(:only-child) .notification {
+  background: @surfaceHi;
+}
+.notification-group.collapsed.not-expanded {
+  opacity: 0.5;
+}
+
+/* ── control center: one popup card ── */
+.control-center {
+  background: @panel;
+  border: 1px solid @border;
+  color: @text;
+  padding: 10px 12px 12px 12px;
+}
+.control-center .control-center-list {
+  background: transparent;
+}
+.control-center .control-center-list-placeholder {
+  opacity: 1;
+  color: @textFaint;
+  padding: 16px 0;
+}
+/* the bell's pixel-size is set in code; only its drawing can shrink */
+.control-center .control-center-list-placeholder image {
+  -gtk-icon-transform: scale(0.375);
+  color: @dim;
+}
+
+.widget {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+/* title: the popup head, ■ notifications ............ [clear] */
+.widget-title,
+.widget-inhibitors {
+  padding: 0 0 6px 0;
+  margin: 0 0 6px 0;
+  border-bottom: 1px solid @border;
+}
+.widget-title > label,
+.widget-inhibitors > label {
+  color: @text;
+  margin: 0;
+  padding-left: 14px;
+  background-image: linear-gradient(@accent, @accent);
+  background-size: 6px 6px;
+  background-position: left center;
+  background-repeat: no-repeat;
+}
+.widget-title > button,
+.widget-inhibitors > button {
+  background: @surface;
+  color: @text;
+  border: 1px solid @border;
+  padding: 0 10px;
+  min-height: 20px;
+  margin: 0;
+}
+.widget-title > button:hover,
+.widget-inhibitors > button:hover {
+  background: @surfaceHi;
+  border-color: @dim;
+}
+
+/* dnd: the pixel-settings square check */
+.widget-dnd {
+  padding: 2px 0 8px 0;
+  margin: 0 0 8px 0;
+  border-bottom: 1px solid @border;
+}
+.widget-dnd > label {
+  color: @text;
+  margin: 0;
+}
+.widget-dnd > switch {
+  min-width: 10px;
+  min-height: 10px;
+  padding: 0;
+  margin: 0 4px 0 0;
+  background: @bg;
+  border: 1px solid @dim;
+}
+.widget-dnd > switch:checked {
+  background: @accent;
+  border-color: @accent;
+}
+.widget-dnd > switch:hover {
+  border-color: @text;
+}
+.widget-dnd > switch:checked:hover {
+  border-color: @bright;
+}
+.widget-dnd > switch slider {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.widget-dnd > switch image {
+  -gtk-icon-size: 0;
+  opacity: 0;
+}
+
+/* ── optional widgets (not in config.json yet), same vocabulary ── */
+.widget-mpris .widget-mpris-player {
+  margin: 0 0 8px 0;
+  background: @surface;
+  border: 1px solid @border;
+}
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  padding: 8px 10px;
+  background: transparent;
+}
+.widget-mpris .widget-mpris-player .mpris-background {
+  opacity: 0;
+}
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-album-art {
+  -gtk-icon-size: 48px;
+}
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-title,
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-subtitle {
+  font-size: 16px;
+}
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-subtitle {
+  color: @textDim;
+}
+.widget-mpris button:hover,
+.widget-mpris .widget-mpris-player .mpris-overlay button:hover {
+  background: @surfaceHi;
+}
+
+.widget-buttons-grid flowboxchild > button {
+  background: @surface;
+  color: @text;
+  border: 1px solid @border;
+}
+.widget-buttons-grid flowboxchild > button:hover {
+  background: @surfaceHi;
+  border-color: @dim;
+}
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: @accent;
+  color: @onAccent;
+  border-color: @accent;
+}
+
+.widget-volume,
+.widget-backlight {
+  color: @text;
+}
+.widget-volume trough,
+.widget-backlight trough {
+  min-height: 6px;
+  background: @bg;
+  border: 1px solid @border;
+}
+.widget-volume trough highlight,
+.widget-backlight trough highlight {
+  background: @accent;
+  border: none;
+}
+.widget-volume trough slider,
+.widget-backlight trough slider {
+  min-width: 6px;
+  min-height: 12px;
+  margin: -4px 0;
+  background: @text;
+  border: none;
+}
+
+/* ── misc ── */
+/* no visible scrollbar: the list still scrolls with the wheel, touchpad and keys */
+scrollbar,
+scrollbar slider {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  opacity: 0;
+}
+tooltip {
+  background: @panel;
+  border: 1px solid @accent;
+}
+tooltip label {
+  color: @text;
+}

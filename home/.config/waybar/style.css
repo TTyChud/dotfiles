@@ -1,0 +1,118 @@
+/* Pixel bar. Generated: pixel-colors.css (palette), pixel-layout.css (fonts, sizes, edge).
+ * Tiny5 sizes must be multiples of 8 px to stay crisp. */
+@import "pixel-colors.css";
+@import "pixel-layout.css";
+
+* {
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar.main {
+  background: alpha(@bg, 0.94);
+  color: @text;
+}
+
+window#waybar.desk {
+  background: transparent;
+  color: @text;
+}
+
+tooltip {
+  background: @panel;
+  border: 1px solid @accent;
+}
+tooltip label {
+  color: @text;
+}
+
+/* ── left ── */
+#custom-logo {
+  color: @accent;
+  padding: 0 8px 0 10px;
+}
+
+#workspaces button {
+  padding: 0 5px;
+  margin: 3px 1px;
+  color: @textDim;
+  background: transparent;
+}
+#workspaces button:hover {
+  background: @surfaceHi;
+  color: @text;
+}
+#workspaces button.active {
+  background: @accent;
+  color: @onAccent;
+}
+#workspaces button.urgent {
+  color: @bright;
+}
+
+#window {
+  padding: 0 12px;
+  color: @textFaint;
+}
+
+/* ── right ── */
+#tray,
+#cpu,
+#memory,
+#temperature,
+#disk,
+#network,
+#clock,
+#battery,
+#backlight,
+#pulseaudio,
+#custom-notif {
+  padding: 0 8px;
+  color: @textDim;
+}
+
+window#waybar.main #clock {
+  color: @text;
+}
+
+#battery.warning:not(.charging),
+#temperature.critical {
+  color: @warn;
+}
+#battery.critical:not(.charging) {
+  color: @bright;
+}
+
+#pulseaudio.muted {
+  color: @textFaint;
+}
+
+#custom-settings {
+  padding: 0 8px;
+  color: @textDim;
+}
+#custom-power {
+  padding: 0 10px 0 8px;
+  color: @accent;
+}
+#custom-power:hover,
+#custom-settings:hover,
+#custom-logo:hover {
+  background: @accent;
+  color: @onAccent;
+}
+
+/* ── desktop clock ── */
+#clock.big {
+  color: @text;
+}
+#clock.date {
+  color: @textDim;
+  padding-left: 4px;
+}
+#custom-day {
+  padding-left: 4px;
+}

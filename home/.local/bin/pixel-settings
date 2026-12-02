@@ -1,0 +1,10 @@
+#!/bin/sh
+# pixel-settings: the control panel of the pixel rice (GTK4, ~/.local/share/pixel-settings).
+# typelib/ holds cairo/fontconfig typelibs from gobject-introspection-runtime, which is not
+# installed system-wide; PyGObject lives in the venv.
+dir="$HOME/.local/share/pixel-settings"
+export GI_TYPELIB_PATH="$dir/typelib${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+export PYTHONPATH="$dir${PYTHONPATH:+:$PYTHONPATH}"
+# bar popups are layer-shell surfaces; gtk4-layer-shell must load before libwayland-client
+export LD_PRELOAD="/usr/lib/libgtk4-layer-shell.so${LD_PRELOAD:+:$LD_PRELOAD}"
+exec "$dir/venv/bin/python" -m pixel_settings "$@"

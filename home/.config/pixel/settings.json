@@ -1,0 +1,115 @@
+{
+  "accent": "sakura",
+  "tint": 1.0,
+  "lift": 0.0,
+  "wallpaper": "pixel",
+  "wallpaperFit": "crop",
+  "wallpaperCrisp": true,
+  "look": {
+    "animations": true,
+    "dither": true,
+    "slowdown": 1.25,
+    "gaps": 8,
+    "border": 2,
+    "radius": 0,
+    "inactiveOpacity": 0.9,
+    "cursorSize": 16,
+    "cursorTheme": "pixel"
+  },
+  "fonts": {
+    "shell": "Tiny5",
+    "terminal": "Terminess Nerd Font Mono",
+    "terminalSize": 12.0
+  },
+  "bar": {
+    "position": "top",
+    "left": [
+      "logo",
+      "workspaces",
+      "window"
+    ],
+    "center": [],
+    "right": [
+      "tray",
+      "cpu",
+      "memory",
+      "clock",
+      "sound",
+      "network",
+      "notifications",
+      "settings"
+    ],
+    "seconds": false,
+    "date": true,
+    "meters": "blocks"
+  },
+  "widgets": {
+    "items": [
+      {
+        "id": "clock",
+        "type": "clock",
+        "corner": "top-left",
+        "frame": false,
+        "time": true,
+        "size": 64,
+        "date": true,
+        "day": true
+      },
+      {
+        "id": "cpu",
+        "type": "graph",
+        "corner": "bottom-left",
+        "frame": true,
+        "source": "cpu",
+        "style": "blocks",
+        "cols": 32,
+        "rows": 4
+      },
+      {
+        "id": "music",
+        "type": "music",
+        "corner": "bottom-left",
+        "frame": true,
+        "cols": 40
+      },
+      {
+        "id": "ram",
+        "type": "graph",
+        "corner": "bottom-right",
+        "frame": true,
+        "source": "ram",
+        "style": "dots",
+        "cols": 32,
+        "rows": 3
+      },
+      {
+        "id": "net",
+        "type": "graph",
+        "corner": "bottom-right",
+        "frame": true,
+        "source": "net",
+        "style": "dots",
+        "cols": 32,
+        "rows": 3
+      },
+      {
+        "id": "weather",
+        "type": "weather",
+        "corner": "top-right",
+        "frame": true,
+        "cols": 40
+      }
+    ],
+    "weather": {
+      "city": "Delhi, India",
+      "lat": 28.6519,
+      "lon": 77.2315,
+      "units": "celsius"
+    }
+  },
+  "system": {
+    "lockAfter": 0,
+    "screenOffAfter": 0,
+    "notifTimeout": 4
+  }
+}

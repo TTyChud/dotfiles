@@ -1,0 +1,71 @@
+/* Images history grid: 3x2 thumbnail cards with a caption ("PNG · 818×161 · 10 KiB").
+ * Inherits the active theme (pixel.rasi) and only overrides the grid layout, so window,
+ * header, palette and font stay in sync with the rest of the rice.
+ * Colors come from the theme's semantic variables (pixel-colors.rasi). */
+
+@import "~/.config/rofi/config.rasi"
+
+/* The base theme disables icons; the thumbnails are the point here. */
+configuration {
+    show-icons:              true;
+}
+
+/* ---- header: ■ images ❯ query   n/total ---- */
+inputbar {
+    children:                [ "textbox-mark", "prompt", "textbox-arrow", "entry", "num-filtered-rows", "textbox-num-sep", "num-rows" ];
+}
+entry {
+    placeholder:             "png, 1920×1080, kib";
+}
+num-filtered-rows,
+textbox-num-sep,
+num-rows {
+    expand:                  false;
+    vertical-align:          0.5;
+    text-color:              @text-faint;
+}
+textbox-num-sep {
+    str:                     "/";
+}
+
+/* ---- grid: 3 across, 2 rows ---- */
+listview {
+    columns:                 3;
+    lines:                   2;
+    flow:                    horizontal;
+    fixed-columns:           true;
+    spacing:                 6px;
+}
+
+/* ---- card: thumbnail over caption ---- */
+element {
+    orientation:             vertical;
+    padding:                 6px 6px 4px 6px;
+    spacing:                 4px;
+    border:                  1px;
+    border-color:            @line;
+}
+element normal.normal,
+element alternate.normal,
+element normal.active,
+element alternate.active,
+element normal.urgent,
+element alternate.urgent {
+    background-color:        @surface;
+    text-color:              @text-dim;
+}
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    background-color:        @accent;
+    text-color:              @on-accent;
+    border-color:            @bright;
+}
+
+element-icon {
+    size:                    140px;
+    horizontal-align:        0.5;
+}
+element-text {
+    horizontal-align:        0.5;
+}
